@@ -4,7 +4,7 @@ Site público da BGF Soft (Bruno Guedes Faria), servido pelo GitHub Pages.
 
 - `/` — home
 - `/overdirt/privacidade/` — política de privacidade do Overdirt (URL exigida pela Google Play)
-- `/ezdrums/privacidade/` (e `/en/`) — política de privacidade do EzDrums; fonte em `docs/loja/POLITICA-DE-PRIVACIDADE.md` e `PRIVACY-POLICY.md` no repositório do app
+- `/snarely/privacidade/` (e `/en/`) — política de privacidade do Snarely (o app se chamava EzDrums; `/ezdrums/privacidade/` redireciona para cá); fonte em `docs/loja/POLITICA-DE-PRIVACIDADE.md` e `PRIVACY-POLICY.md` no repositório do app
 - `/habit4u/privacidade/` — política de privacidade do Habit4u (gerada por `npm run privacy:html` no repositório do app)
 - `/app-ads.txt` — arquivo do AdMob (placeholder até a conta existir; a raiz do domínio
   do desenvolvedor é o único lugar que o AdMob aceita)
