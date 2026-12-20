@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overdirt — corrida arcade de terra para Android</title>
+<meta name="description" content="Corrida arcade de terra vista de cima. 30 circuitos, 8 carros, offline. Baixe na Google Play.">
+<meta name="theme-color" content="#2a1a08">
+<link rel="canonical" href="https://brunofar-ice.github.io/overdirt/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Overdirt">
+<meta property="og:description" content="Corrida arcade de terra vista de cima. 30 circuitos, 8 carros, offline.">
+<meta property="og:url" content="https://brunofar-ice.github.io/overdirt/">
+<meta property="og:image" content="https://brunofar-ice.github.io/overdirt/banner.jpg">
+<style>
+:root { --terra:#2a1a08; --ouro:#ffd23f; --creme:#f4efe6; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--terra); color:var(--creme); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.6; }
+main { max-width:720px; margin:0 auto; padding:0 20px 40px; }
+.banner { display:block; width:calc(100% + 40px); height:auto; margin:0 -20px; }
+h1 { color:var(--ouro); font-size:1.5rem; line-height:1.3; margin:22px 0 18px; text-wrap:balance; }
+a { color:var(--ouro); }
+.botao { display:block; background:var(--ouro); color:var(--terra); font-weight:800; font-size:1.15rem; text-align:center; text-decoration:none; padding:16px 20px; border-radius:12px; }
+.botao:active { filter:brightness(.9); }
+a:focus-visible, button:focus-visible { outline:3px solid var(--creme); outline-offset:3px; }
+.alternativa { text-align:center; margin-top:6px; font-size:.95rem; }
+.alternativa a { display:inline-block; padding:10px; }
+.texto { margin:20px 0; }
+.telas img { display:block; width:100%; height:auto; border-radius:10px; margin-top:14px; }
+footer { margin-top:32px; font-size:.9rem; display:flex; flex-wrap:wrap; gap:4px 20px; align-items:center; }
+footer a, footer button { padding:10px 0; }
+footer button { background:none; border:0; color:var(--ouro); font:inherit; text-decoration:underline; cursor:pointer; }
+@media (min-width:760px) { .banner { width:100%; margin:24px 0 0; border-radius:14px; } }
+</style>
+</head>
+<body>
+<main>
+<img class="banner" src="banner.jpg" width="1024" height="500" alt="Overdirt">
+<h1 data-en="Overhead arcade dirt racing, on your Android phone">Corrida arcade de terra vista de cima, no seu Android</h1>
+
+<!-- Sem JavaScript, os dois links já abrem a loja pelo endereço comum. -->
+<a class="botao" id="baixar" href="https://play.google.com/store/apps/details?id=com.brunofar.overdirt&amp;referrer=utm_source%3Dsite" data-en="Get it on Google Play">Baixar na Google Play</a>
+<p class="alternativa"><a id="web" href="https://play.google.com/store/apps/details?id=com.brunofar.overdirt&amp;referrer=utm_source%3Dsite" data-en="Nothing happened? Open the store page">Não abriu? Veja a página da loja</a></p>
+
+<p class="texto" data-en="Short laps, side-by-side battles and nitro saved for the right moment. 30 tracks, 8 cars and four modes. Plays offline, from the first track to the last.">Volta curta, disputa lado a lado e nitro guardado para a hora certa. 30 circuitos, 8 carros e quatro modos. Funciona offline, do primeiro ao último circuito.</p>
+
+<div class="telas">
+<img src="corrida-deserto.jpg" width="1280" height="720" alt="Corrida em circuito de terra no deserto" data-en-alt="Race on a desert dirt track">
+<img src="corrida-vale.jpg" width="1280" height="720" loading="lazy" alt="Carros disputando uma curva ao lado da arquibancada" data-en-alt="Cars fighting for a corner next to the grandstand">
+</div>
+
+<footer>
+<a href="privacidade/" data-en="Privacy policy">Política de privacidade</a>
+<a href="mailto:bgfsoft@gmail.com">bgfsoft@gmail.com</a>
+<button type="button" id="idioma" lang="en">English</button>
+</footer>
+</main>
+<script>
+(function () {
+  // Origem da visita: /overdirt/?de=instagram. Só valores conhecidos entram no link
+  // da loja, para um endereço adulterado não sujar a medição do Console.
+  var ORIGENS = ['instagram', 'tiktok', 'youtube'];
+  var de = new URLSearchParams(location.search).get('de');
+  var origem = ORIGENS.indexOf(de) >= 0 ? de : 'site';
+  var consulta = 'id=com.brunofar.overdirt&referrer=utm_source%3D' + origem;
+  var web = 'https://play.google.com/store/apps/details?' + consulta;
+  document.getElementById('web').href = web;
+  // No Android o botão chama o app da loja direto: o navegador interno do Instagram
+  // pode não repassar o endereço https ao app. O link de baixo é a saída se falhar.
+  document.getElementById('baixar').href = /Android/i.test(navigator.userAgent)
+    ? 'intent://details?' + consulta + '#Intent;scheme=market;package=com.android.vending;'
+      + 'S.browser_fallback_url=' + encodeURIComponent(web) + ';end'
+    : web;
+
+  // Português para quem usa português; inglês para todos os outros.
+  var textos = document.querySelectorAll('[data-en]');
+  var imagens = document.querySelectorAll('[data-en-alt]');
+  var botao = document.getElementById('idioma');
+  textos.forEach(function (e) { e.dataset.pt = e.textContent; });
+  imagens.forEach(function (e) { e.dataset.ptAlt = e.alt; });
+  var titulos = { pt: document.title, en: 'Overdirt — arcade dirt racing for Android' };
+  function aplicar(lingua) {
+    textos.forEach(function (e) { e.textContent = e.dataset[lingua]; });
+    imagens.forEach(function (e) { e.alt = e.dataset[lingua + 'Alt']; });
+    document.title = titulos[lingua];
+    document.documentElement.lang = lingua === 'pt' ? 'pt-BR' : 'en';
+    botao.textContent = lingua === 'pt' ? 'English' : 'Português';
+    botao.lang = lingua === 'pt' ? 'en' : 'pt-BR';
+    botao.onclick = function () { aplicar(lingua === 'pt' ? 'en' : 'pt'); };
+  }
+  aplicar(/^pt/i.test(navigator.language || '') ? 'pt' : 'en');
+})();
+</script>
+</body>
+</html>
